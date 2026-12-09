@@ -1,0 +1,112 @@
+Run started: 2026-12-09T09:25:53Z
+--- nvidia-smi ---
+Wed Dec  9 09:25:53 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 560.28.03              Driver Version: 560.28.03      CUDA Version: 12.6     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L4                      On  |   00000000:3E:00.0 Off |                    0 |
+| N/A   47C    P0             28W /   72W |    3757MiB /  23034MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
++-----------------------------------------------------------------------------------------+
+--- nvcc ---
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2021 NVIDIA Corporation
+Built on Mon_May__3_19:15:13_PDT_2021
+Cuda compilation tools, release 11.3, V11.3.109
+Build cuda_11.3.r11.3/compiler.29920130_0
+make: Nothing to be done for 'build'.
+
+>>> bin/gpu_batch_vision --num_images 200 --width 512 --height 512 --streams 1 --save_count 0
+=== GPU Batch Vision (Gaussian blur + Sobel edges) ===
+Device: NVIDIA L4 (compute 8.9, 58 SMs, 22.1 GiB)
+Batch: 200 images (52.43 megapixels total), 1 stream(s), sigma=1.40, threshold=0
+CPU  (1 thread)   :    1559.59 ms
+GPU  (1 stream )  :      13.03 ms  (copies + kernels)
+Speedup           :     119.66x
+GPU throughput    :    15345.0 images/s
+Verification      : max |CPU-GPU| = 3, pixels off by >1: 330 of 52428800 -> PASS
+Saved 0 input/output pairs to artifacts/output/
+Metrics appended to artifacts/metrics.csv
+
+>>> bin/gpu_batch_vision --num_images 200 --width 512 --height 512 --streams 2 --save_count 0
+=== GPU Batch Vision (Gaussian blur + Sobel edges) ===
+Device: NVIDIA L4 (compute 8.9, 58 SMs, 22.1 GiB)
+Batch: 200 images (52.43 megapixels total), 2 stream(s), sigma=1.40, threshold=0
+CPU  (1 thread)   :    1559.16 ms
+GPU  (2 streams)  :       7.39 ms  (copies + kernels)
+Speedup           :     211.09x
+GPU throughput    :    27077.3 images/s
+Verification      : max |CPU-GPU| = 3, pixels off by >1: 330 of 52428800 -> PASS
+Saved 0 input/output pairs to artifacts/output/
+Metrics appended to artifacts/metrics.csv
+
+>>> bin/gpu_batch_vision --num_images 200 --width 512 --height 512 --streams 4 --save_count 0
+=== GPU Batch Vision (Gaussian blur + Sobel edges) ===
+Device: NVIDIA L4 (compute 8.9, 58 SMs, 22.1 GiB)
+Batch: 200 images (52.43 megapixels total), 4 stream(s), sigma=1.40, threshold=0
+CPU  (1 thread)   :    1559.26 ms
+GPU  (4 streams)  :       5.43 ms  (copies + kernels)
+Speedup           :     286.97x
+GPU throughput    :    36808.7 images/s
+Verification      : max |CPU-GPU| = 3, pixels off by >1: 330 of 52428800 -> PASS
+Saved 0 input/output pairs to artifacts/output/
+Metrics appended to artifacts/metrics.csv
+
+>>> bin/gpu_batch_vision --num_images 200 --width 512 --height 512 --streams 8 --save_count 0
+=== GPU Batch Vision (Gaussian blur + Sobel edges) ===
+Device: NVIDIA L4 (compute 8.9, 58 SMs, 22.1 GiB)
+Batch: 200 images (52.43 megapixels total), 8 stream(s), sigma=1.40, threshold=0
+CPU  (1 thread)   :    1563.10 ms
+GPU  (8 streams)  :       5.21 ms  (copies + kernels)
+Speedup           :     299.90x
+GPU throughput    :    38371.8 images/s
+Verification      : max |CPU-GPU| = 3, pixels off by >1: 330 of 52428800 -> PASS
+Saved 0 input/output pairs to artifacts/output/
+Metrics appended to artifacts/metrics.csv
+
+>>> bin/gpu_batch_vision --num_images 200 --width 512 --height 512 --streams 4 --save_count 6 --output_dir artifacts/output
+=== GPU Batch Vision (Gaussian blur + Sobel edges) ===
+Device: NVIDIA L4 (compute 8.9, 58 SMs, 22.1 GiB)
+Batch: 200 images (52.43 megapixels total), 4 stream(s), sigma=1.40, threshold=0
+CPU  (1 thread)   :    1609.62 ms
+GPU  (4 streams)  :       5.48 ms  (copies + kernels)
+Speedup           :     293.48x
+GPU throughput    :    36466.1 images/s
+Verification      : max |CPU-GPU| = 3, pixels off by >1: 330 of 52428800 -> PASS
+Saved 6 input/output pairs to artifacts/output/
+Metrics appended to artifacts/metrics.csv
+
+>>> bin/gpu_batch_vision --input_dir data/sample_input --streams 4 --threshold 90 --save_count 4 --output_dir artifacts/output_threshold
+=== GPU Batch Vision (Gaussian blur + Sobel edges) ===
+Device: NVIDIA L4 (compute 8.9, 58 SMs, 22.1 GiB)
+Batch: 8 images (0.52 megapixels total), 4 stream(s), sigma=1.40, threshold=90
+CPU  (1 thread)   :      16.29 ms
+GPU  (4 streams)  :       0.10 ms  (copies + kernels)
+Speedup           :     165.42x
+GPU throughput    :    81248.0 images/s
+Verification      : max |CPU-GPU| = 0, pixels off by >1: 0 of 524288 -> PASS
+Saved 4 input/output pairs to artifacts/output_threshold/
+Metrics appended to artifacts/metrics.csv
+Wrote artifacts/output/image_0000_comparison.png
+Wrote artifacts/output/image_0001_comparison.png
+Wrote artifacts/output/image_0002_comparison.png
+Wrote artifacts/output/image_0003_comparison.png
+Wrote artifacts/output/image_0004_comparison.png
+Wrote artifacts/output/image_0005_comparison.png
+Wrote artifacts/output_threshold/image_0000_comparison.png
+Wrote artifacts/output_threshold/image_0001_comparison.png
+Wrote artifacts/output_threshold/image_0002_comparison.png
+Wrote artifacts/output_threshold/image_0003_comparison.png
+
+Done. Proof-of-execution files are in ./artifacts
